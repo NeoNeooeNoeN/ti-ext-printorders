@@ -1,0 +1,26 @@
+{
+    "name": "neoneooenoen/ti-ext-printorders",
+    "version": "0.4.0-alpha",
+    "type": "tastyigniter-package",
+    "require": {
+        "tastyigniter/core": "^4.6",
+        "tastyigniter/ti-ext-cart": "^4.9",
+        "php": "^8.3",
+        "ext-iconv": "*",
+        "ext-mbstring": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "PrintOrders\\NetworkPrinting\\": "src/"
+        }
+    },
+    "extra": {
+        "tastyigniter-extension": {
+            "code": "printorders.networkprinting",
+            "name": "PrintOrders",
+            "description": "Automatic ESC/POS network receipt printing for TastyIgniter 4."
+        }
+    },
+    "description": "Automatic ESC/POS network receipt printing for TastyIgniter 4.",
+    "license": "MIT"
+}
