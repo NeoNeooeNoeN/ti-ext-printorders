@@ -64,8 +64,13 @@ class PrinterServer(socketserver.ThreadingTCPServer):
 
 if __name__ == "__main__":
     host = os.environ.get("PRINTER_BIND", "127.0.0.1")
-    with PrinterServer((host, 9100), PrinterHandler) as server:
-        print(f"Virtueller Drucker: {host}:9100", flush=True)
+    port = int(os.environ.get("PRINTER_PORT", "9100"))
+
+    if not 1 <= port <= 65535:
+        raise ValueError("Invalid printer port")
+
+    with PrinterServer((host, port), PrinterHandler) as server:
+        print(f"Virtueller Drucker: {host}:{port}", flush=True)
         print(f"Ausgabeordner: {OUTPUT}", flush=True)
         print("Warte auf Druckauftraege ...", flush=True)
         server.serve_forever()

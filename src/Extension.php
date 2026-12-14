@@ -29,16 +29,15 @@ class Extension extends BaseExtension
         Event::listen(
             'admin.order.paymentProcessed',
             function (Order $order): void {
-                if (
-                    !config('printorders.enabled', false)
-                    || !$order->isCollectionType()
-                    || !$order->isPaymentProcessed()
-                    || $order->isCanceled()
-                ) {
-                    return;
-                }
-
                 try {
+                    if (
+                        !Configuration::flag('enabled')
+                        || !$order->isCollectionType()
+                        || !$order->isPaymentProcessed()
+                    ) {
+                        return;
+                    }
+
                     Printer::enqueue($order);
                 } catch (\Throwable $e) {
                     report($e);

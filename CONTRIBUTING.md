@@ -13,3 +13,19 @@ Please:
 
 Bug reports should include the TastyIgniter version,
 PHP version and relevant anonymized error messages.
+
+## Reliability testing
+
+Changes to queue processing should be tested for:
+
+- Concurrent job claiming
+- Printer connection failures and retry backoff
+- Interrupted transmissions and duplicate prevention
+- Cancellation before transmission
+- Fresh installation and schema upgrades
+- Manual reprints without automatic status changes
+- Invalid configuration values
+
+Use an isolated database and a virtual printer.
+Document which tests were actually performed and distinguish
+virtual printer tests from physical hardware verification.

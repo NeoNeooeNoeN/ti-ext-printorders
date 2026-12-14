@@ -3,6 +3,7 @@
 return [
     'enabled' => false,
     'host' => '',
+    'port' => 9100,
     'restaurant_name' => 'RESTAURANT',
 
     'status' => 3,

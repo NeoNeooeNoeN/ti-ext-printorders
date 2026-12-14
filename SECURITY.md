@@ -24,3 +24,15 @@ database exports or real order receipts in public issues.
 
 Successful TCP transmission does not guarantee
 that a physical receipt has been printed.
+
+## Print recovery and operational safety
+
+- Review uncertain transmissions before manually reprinting.
+- Do not automatically reset uncertain jobs to pending.
+- Monitor pending jobs during printer outages.
+- Check for missed orders independently of the print queue.
+- Back up the database before installing schema upgrades.
+- Use only trusted printer IPv4 addresses.
+- Keep automatic printing disabled until configuration is verified.
+
+PrintOrders is not a guaranteed delivery or fiscal receipt system.
