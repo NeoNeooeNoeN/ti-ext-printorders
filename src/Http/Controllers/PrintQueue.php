@@ -45,6 +45,9 @@ class PrintQueue extends AdminController
         $this->vars['total'] = $result['total'];
         $this->vars['page'] = $result['page'];
         $this->vars['pages'] = $result['pages'];
+        $user = $this->getUser();
+        $this->vars['canReprint'] = (bool)($user && $user->hasPermission('PrintOrders.NetworkPrinting.Reprint'));
+        $this->vars['reprintUrl'] = fn(int $orderId): string => admin_url('printorders/networkprinting/print_reprint?order='.$orderId);
         $this->vars['pageUrl'] = fn(int $p): string => admin_url(
             'printorders/networkprinting/print_queue'
             .'?'.http_build_query(array_filter(['state' => $state, 'page' => $p > 1 ? $p : null]))

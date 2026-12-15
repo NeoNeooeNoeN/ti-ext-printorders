@@ -64,6 +64,7 @@
                         <th>Printed</th>
                         <th>Status update</th>
                         <th>Error</th>
+                        @if ($canReprint)<th></th>@endif
                     </tr>
                 </thead>
                 <tbody>
@@ -109,9 +110,16 @@
                                 <span title="{{ $job->error }}">{{ \Illuminate\Support\Str::limit($job->error, 120) }}</span>
                             @else – @endif
                         </td>
+                        @if ($canReprint)
+                            <td class="text-end">
+                                @if ($job->order_date !== null)
+                                    <a class="btn btn-sm btn-outline-secondary" href="{{ $reprintUrl($job->order_id) }}" title="Reprint receipt for order #{{ $job->order_id }}"><i class="fa fa-print"></i></a>
+                                @endif
+                            </td>
+                        @endif
                     </tr>
                 @empty
-                    <tr><td colspan="9" class="text-center text-muted py-4">No print jobs{{ $state !== '' ? ' in state '.$state : '' }}.</td></tr>
+                    <tr><td colspan="{{ $canReprint ? 10 : 9 }}" class="text-center text-muted py-4">No print jobs{{ $state !== '' ? ' in state '.$state : '' }}.</td></tr>
                 @endforelse
                 </tbody>
             </table>

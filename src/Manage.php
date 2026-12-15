@@ -63,7 +63,7 @@ class Manage extends Command {
 
     return $failed ? 1 : 0;
    case 'test': TestReceipt::send();$this->info('Daten gesendet; Papier pruefen.');break;
-   case 'reprint': Printer::enqueue(Order::findOrFail($this->argument('order')),true);break;
+   case 'reprint': $this->info('Job #'.Reprint::enqueue(Order::find((int)$this->argument('order'))).' queued.');break;
    case 'list': $this->table(['ID','Bestellung','Status','Versuche','Fehler'],DB::table(Printer::TABLE)->orderByDesc('id')->limit(30)->get(['id','order_id','state','attempts','error'])->map(fn($r)=>(array)$r)->all());break;
    default: $this->error('install | check | work | test | reprint ORDER_ID | list');return 1;
   }return 0;
