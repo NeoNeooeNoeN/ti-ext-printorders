@@ -64,7 +64,7 @@
                         <th>Printed</th>
                         <th>Status update</th>
                         <th>Error</th>
-                        @if ($canReprint)<th></th>@endif
+                        @if ($canReprint || $canResolve)<th></th>@endif
                     </tr>
                 </thead>
                 <tbody>
@@ -90,7 +90,12 @@
                                 <div class="small text-muted">order no longer exists</div>
                             @endif
                         </td>
-                        <td><span class="badge {{ $badge[$job->state] ?? 'text-bg-secondary' }}">{{ $job->state }}</span></td>
+                        <td>
+                            <span class="badge {{ $badge[$job->state] ?? 'text-bg-secondary' }}">{{ $job->state }}</span>
+                            @if ($job->resolved_at ?? null)
+                                <span class="badge text-bg-light" title="Resolved manually {{ $fmt($job->resolved_at) }} by user #{{ $job->resolved_by }}">resolved</span>
+                            @endif
+                        </td>
                         <td class="text-end">{{ $job->attempts }}</td>
                         <td class="small">{{ $fmt($job->created_at) }}</td>
                         <td class="small">
@@ -110,16 +115,19 @@
                                 <span title="{{ $job->error }}">{{ \Illuminate\Support\Str::limit($job->error, 120) }}</span>
                             @else – @endif
                         </td>
-                        @if ($canReprint)
-                            <td class="text-end">
-                                @if ($job->order_date !== null)
+                        @if ($canReprint || $canResolve)
+                            <td class="text-end text-nowrap">
+                                @if ($canResolve && $job->state === 'uncertain')
+                                    <a class="btn btn-sm btn-warning" href="{{ $resolveUrl($job->id) }}" title="Resolve job #{{ $job->id }}"><i class="fa fa-question"></i> Resolve</a>
+                                @endif
+                                @if ($canReprint && $job->order_date !== null && $job->state !== 'uncertain')
                                     <a class="btn btn-sm btn-outline-secondary" href="{{ $reprintUrl($job->order_id) }}" title="Reprint receipt for order #{{ $job->order_id }}"><i class="fa fa-print"></i></a>
                                 @endif
                             </td>
                         @endif
                     </tr>
                 @empty
-                    <tr><td colspan="{{ $canReprint ? 10 : 9 }}" class="text-center text-muted py-4">No print jobs{{ $state !== '' ? ' in state '.$state : '' }}.</td></tr>
+                    <tr><td colspan="{{ ($canReprint || $canResolve) ? 10 : 9 }}" class="text-center text-muted py-4">No print jobs{{ $state !== '' ? ' in state '.$state : '' }}.</td></tr>
                 @endforelse
                 </tbody>
             </table>

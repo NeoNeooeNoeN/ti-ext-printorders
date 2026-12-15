@@ -67,6 +67,18 @@ class Printer {
             $t->unsignedInteger('status_attempts')->default(0);
         });
     }
+
+    // v0.6: who resolved an uncertain job by hand, and when.
+    if (!Schema::hasColumn(self::TABLE, 'resolved_at')) {
+        Schema::table(self::TABLE, function (Blueprint $t) {
+            $t->timestamp('resolved_at')->nullable();
+        });
+    }
+    if (!Schema::hasColumn(self::TABLE, 'resolved_by')) {
+        Schema::table(self::TABLE, function (Blueprint $t) {
+            $t->unsignedBigInteger('resolved_by')->nullable();
+        });
+    }
 }
 
  static function enqueue(Order $o,bool $manual=false): void {

@@ -68,6 +68,11 @@ class Queue
         $pages = max(1, (int)ceil($total / $perPage));
         $page = min($page, $pages);
 
+        $columns = [];
+        if (Schema::hasColumn(Printer::TABLE, 'resolved_at')) {
+            $columns = ['j.resolved_at', 'j.resolved_by'];
+        }
+
         $rows = $query
             ->orderByDesc('j.id')
             ->offset(($page - 1) * $perPage)
@@ -76,8 +81,9 @@ class Queue
                 'j.id', 'j.order_id', 'j.dedup', 'j.state', 'j.attempts', 'j.error',
                 'j.next_attempt_at', 'j.claimed_at', 'j.printed_at',
                 'j.status_due_at', 'j.status_done_at', 'j.status_retry_at', 'j.status_attempts',
-                'j.created_at', 'j.updated_at',
+                'j.created_at', 'j.updated_at', 'j.claim_token',
                 'o.order_date', 'o.order_time', 'o.order_type', 's.status_name',
+                ...$columns,
             ])
             ->all();
 
