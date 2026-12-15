@@ -1,6 +1,6 @@
 # Installation
 
-PrintOrders 0.5.0-alpha is experimental software.
+PrintOrders 0.6.0-alpha is experimental software.
 Use an isolated development environment.
 
 ## Requirements
@@ -24,6 +24,23 @@ From the TastyIgniter application directory, run:
 
 Printing and automatic status updates are disabled by default.
 
+## Upgrading from 0.5.0-alpha
+
+1. Stop the print worker.
+2. Back up the database and the extension files.
+3. Replace the extension files with the new version.
+4. Run:
+
+       php artisan optimize:clear
+       php artisan printorders:manage install
+       php artisan printorders:manage check
+
+   The install command adds the columns resolved_at and resolved_by.
+   Without them the resolve page refuses to act.
+5. Open Settings > PrintOrders once and save; the saved settings take
+   precedence over config.php from then on.
+6. Grant the new permissions to the staff roles that need them.
+
 ## Upgrading from 0.4.0-alpha
 
 1. Stop the print worker.
@@ -46,8 +63,32 @@ Legacy interrupted claims may require manual review.
 Do not run the public extension alongside another extension
 using the same PrintOrders command or configuration namespace.
 
+## Administration pages and permissions
+
+| Page | Menu | Permission |
+| --- | --- | --- |
+| Settings | Settings > PrintOrders | PrintOrders.NetworkPrinting.ManageSettings |
+| Test receipt | Tools > PrintOrders | PrintOrders.NetworkPrinting.TestPrint |
+| Print queue | Tools > Print queue | PrintOrders.NetworkPrinting.ViewQueue |
+| Reprint receipt | from the print queue | PrintOrders.NetworkPrinting.Reprint |
+| Resolve print job | from the print queue (uncertain rows) | PrintOrders.NetworkPrinting.ResolveJobs |
+
+Every action is a confirmed POST, checks the permission again on the
+server and is limited to one request per five seconds per user.
+The settings form additionally requires the core permissions
+Admin.Extensions and Site.Settings.
+
+Reprint is refused for missing, non-collection, unplaced or canceled
+orders and while a pending, claimed or uncertain job exists for the
+order. Resolve offers exactly two outcomes: "printed" (job becomes
+sent; automatic jobs schedule the delayed status update as after a
+normal success) and "not printed" (job becomes failed so a reprint
+is possible). No page resets a job to pending.
+
 ## Configuration
 
+Saved settings (Settings > PrintOrders) take precedence; config.php
+is the fallback for values that were never saved.
 Review config.php before enabling printing.
 
 | Setting | Description |
@@ -144,10 +185,11 @@ Incomplete claims are treated conservatively.
 Once transmission may have started, automatic reprinting
 is prevented to reduce duplicate receipts.
 
-Review uncertain jobs manually before requesting a reprint.
-Check whether the original receipt was actually printed.
+Review uncertain jobs on the "Resolve print job" page before
+requesting a reprint. Check whether the original receipt was
+actually printed.
 
-Do not reset uncertain jobs to pending automatically.
+Uncertain jobs are never reset to pending.
 
 ## Automatic status updates
 
@@ -178,6 +220,6 @@ for an automatic status change.
 - Cancellation after final validation cannot reliably prevent printing.
 - Notification side effects during transaction failures need further testing.
 - Receipts currently use German labels and EUR.
-- The administration interface is not yet available.
+- Admin pages are English only.
 
 Do not install over an existing production deployment.

@@ -27,8 +27,9 @@ that a physical receipt has been printed.
 
 ## Print recovery and operational safety
 
-- Review uncertain transmissions before manually reprinting.
-- Do not automatically reset uncertain jobs to pending.
+- Review uncertain transmissions on the resolve page before reprinting.
+- Uncertain jobs are never reset to pending; resolution records who decided.
+- Grant the Reprint and ResolveJobs permissions only to staff at the printer.
 - Monitor pending jobs during printer outages.
 - Check for missed orders independently of the print queue.
 - Back up the database before installing schema upgrades.

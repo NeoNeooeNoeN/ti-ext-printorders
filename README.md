@@ -6,7 +6,7 @@ Self-hosted. Cloud-free. Built for restaurants.
 
 ## Project status
 
-Version: 0.5.0-alpha
+Version: 0.6.0-alpha
 
 This project is currently in active development.
 Not yet recommended for production use.
@@ -30,8 +30,10 @@ Not yet recommended for production use.
 - Final order validation before transmission
 - Configuration validation and CLI diagnostics
 - Additive database schema upgrades
-- Manual receipt reprinting
+- Manual receipt reprinting (CLI and admin page)
 - Configurable automatic order status updates
+- Admin settings page with validation and permissions
+- Admin test receipt, print queue, reprint and uncertain-job resolution pages
 - Docker worker support
 - Virtual printer for development and testing
 
@@ -52,6 +54,11 @@ Docker development environment, including checkout, automatic printing,
 printer outages, retry recovery, concurrent workers, schema upgrades,
 manual reprinting and delayed status updates.
 
+Version 0.6.0-alpha adds the administration pages. They were tested
+in the same environment with Tinker check suites and browser checks
+using a restricted staff account. The full checkout to status-update
+flow has not been repeated after these changes yet.
+
 Physical printer compatibility has not yet been verified.
 
 ## Roadmap
@@ -64,10 +71,10 @@ Physical printer compatibility has not yet been verified.
 - [x] Virtual printer
 - [x] Improved retry and recovery handling
 - [ ] Printer failure notifications
-- [ ] Administration interface
+- [x] Administration interface (settings, test receipt, queue, reprint, resolve)
 - [x] Initial installation and additive schema upgrades
 - [ ] Complete extension lifecycle integration
-- [ ] Administration tools for uncertain print jobs
+- [x] Administration tools for uncertain print jobs
 - [ ] Recovery of missed order events
 - [ ] Automated regression test suite
 - [ ] Multilingual support
@@ -93,7 +100,8 @@ Failed printer connections are retried after 10, 30, 60, 120
 and subsequently 300 seconds.
 
 Once transmission may have started, an interrupted job is
-not automatically reprinted. Uncertain jobs require manual review.
+not automatically reprinted. Uncertain jobs are resolved by a person
+on the "Resolve print job" page after looking at the printer.
 
 Successful TCP transmission does not confirm physical printing.
 
@@ -102,7 +110,6 @@ Cancellation during an already-started transmission cannot
 reliably be prevented.
 
 Missed order events are not automatically reconciled.
-The administration interface is not yet available.
 
 ## Contributing
 

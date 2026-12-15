@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.6.0-alpha - 2026-12-15
+
+### Added
+
+- Native admin settings page (Settings > PrintOrders) with strict validation; config.php stays the fallback
+- Five permissions: ManageSettings, ViewQueue, TestPrint, Reprint, ResolveJobs
+- Tools > PrintOrders: send a test receipt to the saved printer, independent of the automatic switch
+- Tools > Print queue: read-only list with counts per state, state filter and order links
+- Reprint receipt page: queues one manual print job after explicit confirmation
+- Resolve print job page: mark an uncertain job as printed or not printed, never reset to pending
+- Additive columns resolved_at and resolved_by (run `printorders:manage install` after upgrading)
+- CLI reprint applies the same rules as the admin page
+
+### Changed
+
+- Handlers are POST-only, re-check the permission server-side and are rate-limited per user
+- Times in the admin pages are shown in the TastyIgniter timezone setting
+
+### Tested
+
+- Isolated Docker DEV environment, TastyIgniter 4.6.2, Cart 4.9.0, PHP 8.3, virtual TCP printer
+- Tinker check suites: settings 177, test receipt 11, queue 12, reprint 14, resolve 20
+- Browser checks for every page with a restricted staff account: permission denied/granted,
+  menu entries, confirm dialogs, flash messages, GET on handler URLs blocked (403)
+- Not tested: physical printer, full checkout → worker → status flow after these changes
+
 ## 0.5.0-alpha - 2026-12-14
 
 ### Added
