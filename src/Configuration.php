@@ -3,13 +3,24 @@
 namespace PrintOrders\NetworkPrinting;
 
 use Igniter\Admin\Models\Status;
+use PrintOrders\NetworkPrinting\Models\Settings;
 use RuntimeException;
 
 class Configuration
 {
+    public static function get(
+        string $name,
+        mixed $default = null
+    ): mixed {
+        return Settings::get(
+            $name,
+            config('printorders.'.$name, $default)
+        );
+    }
+
     public static function flag(string $name): bool
     {
-        $value = config('printorders.'.$name, false);
+        $value = self::get($name, false);
 
         if (!is_bool($value)) {
             throw new ConfigurationException(
@@ -50,7 +61,7 @@ class Configuration
 
     public static function host(): string
     {
-        $host = config('printorders.host');
+        $host = self::get('host');
 
         if (!is_string($host)
             || !filter_var(
@@ -69,7 +80,7 @@ class Configuration
     public static function port(): int
     {
         return self::integer(
-            config('printorders.port', 9100),
+            self::get('port', 9100),
             'port',
             1,
             65535
@@ -112,7 +123,7 @@ class Configuration
     public static function statusDelay(): int
     {
         return self::integer(
-            config('printorders.status_delay_minutes', 5),
+            self::get('status_delay_minutes', 5),
             'status_delay_minutes',
             0,
             1440
@@ -130,7 +141,7 @@ class Configuration
 
     public static function sourceStatuses(): array
     {
-        $sources = config('printorders.source_statuses');
+        $sources = self::get('source_statuses');
 
         if (!is_array($sources) || $sources === []) {
             throw new ConfigurationException(
@@ -159,7 +170,7 @@ class Configuration
         $canceled = self::canceledStatus();
 
         $target = self::orderStatus(
-            config('printorders.status'),
+            self::get('status'),
             'status'
         );
 
@@ -171,7 +182,7 @@ class Configuration
 
         self::statusDelay();
 
-        $sources = config('printorders.source_statuses');
+        $sources = self::get('source_statuses');
 
         if (!is_array($sources) || $sources === []) {
             throw new ConfigurationException(

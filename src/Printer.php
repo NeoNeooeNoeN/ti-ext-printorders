@@ -108,7 +108,7 @@ class Printer {
     $line = str_repeat('-', 42)."\n";
 
     $s = $center.$bold;
-    $s .= self::clean(config("printorders.restaurant_name", "RESTAURANT"))."\n";
+    $s .= self::clean(Configuration::get("restaurant_name", "RESTAURANT"))."\n";
     $s .= $normal."ONLINE-ABHOLUNG\n\n";
 
     $s .= $large.$bold;
@@ -554,7 +554,7 @@ class Printer {
                      )) {
 
                      $result = $order->updateOrderStatus(
-                         (int) config('printorders.status', 3),
+                         (int) Configuration::get('status', 3),
                          [
                              'notify' => Configuration::flag('notify_customer'),
                          ]
