@@ -84,6 +84,13 @@ class Extension extends BaseExtension
                         'title' => 'PrintOrders',
                         'permission' => 'PrintOrders.NetworkPrinting.TestPrint',
                     ],
+                    'printorders_queue' => [
+                        'priority' => 51,
+                        'class' => 'printorders_queue',
+                        'href' => admin_url('printorders/networkprinting/print_queue'),
+                        'title' => 'Print queue',
+                        'permission' => 'PrintOrders.NetworkPrinting.ViewQueue',
+                    ],
                 ],
             ],
         ];
