@@ -72,6 +72,23 @@ class Extension extends BaseExtension
         ];
     }
 
+    public function registerNavigation(): array
+    {
+        return [
+            'tools' => [
+                'child' => [
+                    'printorders' => [
+                        'priority' => 50,
+                        'class' => 'printorders',
+                        'href' => admin_url('printorders/networkprinting/printer_tools'),
+                        'title' => 'PrintOrders',
+                        'permission' => 'PrintOrders.NetworkPrinting.TestPrint',
+                    ],
+                ],
+            ],
+        ];
+    }
+
     public function registerSchedule(
         Schedule $schedule
     ): void {
